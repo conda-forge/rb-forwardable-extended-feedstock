@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: forwardable-extended
+  version: "2.6.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-forwardable-extended
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 1bec948c469bbddfadeb3bd90eb8c85f6e627a412a3e852acfd7eaedbac3ec97
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/forwardable/extended.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r forwardable/extended -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r forwardable/extended -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/forwardable-extended
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: Forwardable with hash, and instance variable extensions.
+  documentation: http://www.rubydoc.info/gems/forwardable-extended
+  repository: https://github.com/envygeeks/forwardable-extended
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
